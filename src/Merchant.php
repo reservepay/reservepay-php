@@ -17,6 +17,12 @@ use WebFunction\JsonParseError;
  * Generated client for the Reservepay Merchant API webfunction package.
  * Source: https://api.reservepay.com/merchants
  *
+ * @phpstan-type AdjustmentAttributes = array{label: string, percentage: int|float, behavior: 'add'|'deduct', amount?: int|float|null}
+ * @psalm-type AdjustmentAttributes = array{label: string, percentage: int|float, behavior: 'add'|'deduct', amount?: int|float|null}
+ * @phpstan-type ContactInvoiceLineAttributes = array{invoice_line_id: string, description: string, quantity: int|float, unit_price: int|float, amount: int|float}
+ * @psalm-type ContactInvoiceLineAttributes = array{invoice_line_id: string, description: string, quantity: int|float, unit_price: int|float, amount: int|float}
+ * @phpstan-type ContactInvoiceTaxAttributes = array{type: 'VAT'|'WHT', rate: int|float, amount: int|float}
+ * @psalm-type ContactInvoiceTaxAttributes = array{type: 'VAT'|'WHT', rate: int|float, amount: int|float}
  * @phpstan-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, platforms: list<'WEB'|'IOS'|'ANDROID'|'TERMINAL'>}
  * @psalm-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, platforms: list<'WEB'|'IOS'|'ANDROID'|'TERMINAL'>}
  * @phpstan-type InstallationAttributes = array{installation_id: string, enabled: bool, name: string, platform: 'WEB'|'IOS'|'ANDROID'|'TERMINAL', identifier?: string|null, payment_methods: list<PaymentMethodAttributes>, email_capture: 'disabled'|'optional'|'required', mobile_capture: 'disabled'|'optional'|'required', address_capture: 'disabled'|'optional'|'required', created_at: int|float}
@@ -29,26 +35,26 @@ use WebFunction\JsonParseError;
  * @psalm-type CardAttributes = array{card_id: string, token: string, usage: 'SINGLE'|'MULTIPLE', used: bool, first_digits: string, last_digits: string, length: int|float, expiration_date: string, cardholder_name: string, scheme: string, created_at: int|float, deleted_at?: int|float|null, deletable: bool}
  * @phpstan-type ContactAttributes = array{contact_id: string, external_id?: string|null, email?: string|null, mobile?: string|null, name?: string|null, favorite: bool, created_at: int|float, primary_bank_account?: BankAccountAttributes|null, default_card?: CardAttributes|null, bank_accounts: list<BankAccountAttributes>, cards: list<CardAttributes>}
  * @psalm-type ContactAttributes = array{contact_id: string, external_id?: string|null, email?: string|null, mobile?: string|null, name?: string|null, favorite: bool, created_at: int|float, primary_bank_account?: BankAccountAttributes|null, default_card?: CardAttributes|null, bank_accounts: list<BankAccountAttributes>, cards: list<CardAttributes>}
- * @phpstan-type PaymentLinkAttributes = array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
- * @psalm-type PaymentLinkAttributes = array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
- * @phpstan-type FeeAttributes = array{fee_id: string, kind: 'bank_account_validation'|'communication'|'dispute'|'installment'|'metadata'|'payment'|'payout'|'plan'|'refund'|'virtual_account', parent_id: string, billing_code: string, unit_amount: int|float, percentage_amount: int|float, discount_applied: true|false, statement_id: string}
- * @psalm-type FeeAttributes = array{fee_id: string, kind: 'bank_account_validation'|'communication'|'dispute'|'installment'|'metadata'|'payment'|'payout'|'plan'|'refund'|'virtual_account', parent_id: string, billing_code: string, unit_amount: int|float, percentage_amount: int|float, discount_applied: true|false, statement_id: string}
+ * @phpstan-type PaymentLinkAttributes = array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount?: int|float|null, amount_type: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
+ * @psalm-type PaymentLinkAttributes = array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount?: int|float|null, amount_type: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
+ * @phpstan-type FeeAttributes = array{fee_id: string, kind: 'bank_account_validation'|'communication'|'contact_invoice'|'dispute'|'installment'|'metadata'|'payment'|'payout'|'plan'|'refund'|'virtual_account', parent_id: string, billing_code: string, unit_amount: int|float, percentage_amount: int|float, discount_applied: true|false, statement_id: string}
+ * @psalm-type FeeAttributes = array{fee_id: string, kind: 'bank_account_validation'|'communication'|'contact_invoice'|'dispute'|'installment'|'metadata'|'payment'|'payout'|'plan'|'refund'|'virtual_account', parent_id: string, billing_code: string, unit_amount: int|float, percentage_amount: int|float, discount_applied: true|false, statement_id: string}
  * @phpstan-type PaymentAttributes = array{payment_id: string, external_id?: string|null, status: 'PENDING'|'AUTHORIZED'|'SUCCESSFUL'|'FAILED'|'REVERSED'|'VOIDED'|'CANCELLED'|'EXPIRED'|'REFUNDED'|'PARTIALLY_REFUNDED'|'DISPUTED', amount: int|float, currency: string, payment_method: string, payment_method_category: string, payment_method_display_name: string, card_first_digits?: string|null, card_last_digits?: string|null, card_masked_number?: string|null, card_network?: string|null, cardholder_name?: string|null, card_expiration_date?: string|null, created_at: int|float, authorized_at?: int|float|null, captured_at?: int|float|null, voided_at?: int|float|null, cancelled_at?: int|float|null, refundable_at?: int|float|null, expires_at?: int|float|null, capture: 'AUTOMATIC'|'MANUAL', customer_id?: string|null, customer_external_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, fees: list<FeeAttributes>, ref1?: string|null, ref2?: string|null, ref3?: string|null, reversible: bool, capturable: bool, voidable: bool, cancellable: bool, refundable: bool, fraud_finding?: 'risky'|'safe'|null, failure_code?: string|null, failure_message?: string|null, terminal_id?: string|null, payment_link_id?: string|null, payment_session_id?: string|null, checkout_id?: string|null, installment_term?: int|float|null, interest_bearer?: 'customer'|'merchant'|null, installment_interest_rate?: string|null, installment_interest_amount?: int|float|null, installment_bank_name?: string|null, installment_bank_display_name?: string|null}
  * @psalm-type PaymentAttributes = array{payment_id: string, external_id?: string|null, status: 'PENDING'|'AUTHORIZED'|'SUCCESSFUL'|'FAILED'|'REVERSED'|'VOIDED'|'CANCELLED'|'EXPIRED'|'REFUNDED'|'PARTIALLY_REFUNDED'|'DISPUTED', amount: int|float, currency: string, payment_method: string, payment_method_category: string, payment_method_display_name: string, card_first_digits?: string|null, card_last_digits?: string|null, card_masked_number?: string|null, card_network?: string|null, cardholder_name?: string|null, card_expiration_date?: string|null, created_at: int|float, authorized_at?: int|float|null, captured_at?: int|float|null, voided_at?: int|float|null, cancelled_at?: int|float|null, refundable_at?: int|float|null, expires_at?: int|float|null, capture: 'AUTOMATIC'|'MANUAL', customer_id?: string|null, customer_external_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, fees: list<FeeAttributes>, ref1?: string|null, ref2?: string|null, ref3?: string|null, reversible: bool, capturable: bool, voidable: bool, cancellable: bool, refundable: bool, fraud_finding?: 'risky'|'safe'|null, failure_code?: string|null, failure_message?: string|null, terminal_id?: string|null, payment_link_id?: string|null, payment_session_id?: string|null, checkout_id?: string|null, installment_term?: int|float|null, interest_bearer?: 'customer'|'merchant'|null, installment_interest_rate?: string|null, installment_interest_amount?: int|float|null, installment_bank_name?: string|null, installment_bank_display_name?: string|null}
- * @phpstan-type PayoutAttributes = array{payout_id: string, external_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
- * @psalm-type PayoutAttributes = array{payout_id: string, external_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
+ * @phpstan-type PayoutAttributes = array{payout_id: string, external_id?: string|null, batch_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
+ * @psalm-type PayoutAttributes = array{payout_id: string, external_id?: string|null, batch_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
  * @phpstan-type TerminalAttributes = array{terminal_id: string, connected: true|false, external_id?: string|null, installation_id?: string|null, name: string, branch_name?: string|null, enabled: true|false, kiosk_mode: true|false, last_verified_at?: int|float|null, connected_at?: int|float|null, delegated_terminal_id?: string|null, parent_terminal_id?: string|null, challenge: string}
  * @psalm-type TerminalAttributes = array{terminal_id: string, connected: true|false, external_id?: string|null, installation_id?: string|null, name: string, branch_name?: string|null, enabled: true|false, kiosk_mode: true|false, last_verified_at?: int|float|null, connected_at?: int|float|null, delegated_terminal_id?: string|null, parent_terminal_id?: string|null, challenge: string}
  * @phpstan-type TopupAttributes = array{topup_id: string, status: 'PENDING'|'SUCCESSFUL', type: 'MANUAL'|'VIRTUAL_ACCOUNT', amount: int|float, currency: string, transaction_id?: string|null, sender_account_name?: string|null, sender_account_number?: string|null, sender_bank_code?: string|null, virtual_account_number?: string|null, created_at: int|float}
  * @psalm-type TopupAttributes = array{topup_id: string, status: 'PENDING'|'SUCCESSFUL', type: 'MANUAL'|'VIRTUAL_ACCOUNT', amount: int|float, currency: string, transaction_id?: string|null, sender_account_name?: string|null, sender_account_number?: string|null, sender_bank_code?: string|null, virtual_account_number?: string|null, created_at: int|float}
  * @phpstan-type DisputeEvidenceAttributes = array{evidence_id: string, stage: 'CHALLENGE'|'ESCALATION', comment?: string|null, filename?: string|null, content_type?: string|null, byte_size?: int|float|null, submitted: true|false, upload_url?: string|null, download_url?: string|null, created_at: int|float}
  * @psalm-type DisputeEvidenceAttributes = array{evidence_id: string, stage: 'CHALLENGE'|'ESCALATION', comment?: string|null, filename?: string|null, content_type?: string|null, byte_size?: int|float|null, submitted: true|false, upload_url?: string|null, download_url?: string|null, created_at: int|float}
- * @phpstan-type ActivityLogAttributes = array{created_at: int|float, activity_type: 'COMMUNICATION_CHANNEL_ACTIVATED'|'DISPUTE_CHALLENGED'|'DISPUTE_CONCEDED'|'DISPUTE_ESCALATED'|'INVITATION_ACCEPTED'|'PAYMENT_CANCELLED'|'PAYMENT_CAPTURED'|'PAYMENT_REVERSED'|'PAYMENT_VOIDED'|'PAYOUT_AUTHORIZED'|'PAYOUT_CREATED'|'PAYOUT_REJECTED'|'PAYOUT_REQUESTED'|'PLAN_SWITCHED'|'REFUND_CREATED'|'USER_INVITED'|'USER_REMOVED', actor_type: 'USER'|'API_KEY'|'SYSTEM', actor_email?: string|null, actor_key_id?: string|null, parent_type?: 'PAYMENT'|null, parent_id?: string|null, object_id?: string|null, object_type?: 'PAYMENT'|'REFUND'|'DISPUTE'|'PAYOUT'|null, user_email?: string|null, new_plan_id?: string|null, new_plan_name?: string|null, previous_plan_id?: string|null, previous_plan_name?: string|null}
- * @psalm-type ActivityLogAttributes = array{created_at: int|float, activity_type: 'COMMUNICATION_CHANNEL_ACTIVATED'|'DISPUTE_CHALLENGED'|'DISPUTE_CONCEDED'|'DISPUTE_ESCALATED'|'INVITATION_ACCEPTED'|'PAYMENT_CANCELLED'|'PAYMENT_CAPTURED'|'PAYMENT_REVERSED'|'PAYMENT_VOIDED'|'PAYOUT_AUTHORIZED'|'PAYOUT_CREATED'|'PAYOUT_REJECTED'|'PAYOUT_REQUESTED'|'PLAN_SWITCHED'|'REFUND_CREATED'|'USER_INVITED'|'USER_REMOVED', actor_type: 'USER'|'API_KEY'|'SYSTEM', actor_email?: string|null, actor_key_id?: string|null, parent_type?: 'PAYMENT'|null, parent_id?: string|null, object_id?: string|null, object_type?: 'PAYMENT'|'REFUND'|'DISPUTE'|'PAYOUT'|null, user_email?: string|null, new_plan_id?: string|null, new_plan_name?: string|null, previous_plan_id?: string|null, previous_plan_name?: string|null}
+ * @phpstan-type ActivityLogAttributes = array{created_at: int|float, activity_type: 'COMMUNICATION_CHANNEL_ACTIVATED'|'COMMUNICATION_CHANNEL_CUSTOM_EMAIL_REQUESTED'|'DISPUTE_CHALLENGED'|'DISPUTE_CONCEDED'|'DISPUTE_ESCALATED'|'INVITATION_ACCEPTED'|'PAYMENT_CANCELLED'|'PAYMENT_CAPTURED'|'PAYMENT_REVERSED'|'PAYMENT_VOIDED'|'PAYOUT_AUTHORIZED'|'PAYOUT_CREATED'|'PAYOUT_REJECTED'|'PAYOUT_REQUESTED'|'PLAN_SWITCHED'|'REFUND_CREATED'|'USER_INVITED'|'USER_REMOVED', actor_type: 'USER'|'API_KEY'|'SYSTEM', actor_email?: string|null, actor_key_id?: string|null, parent_type?: 'PAYMENT'|null, parent_id?: string|null, object_id?: string|null, object_type?: 'PAYMENT'|'REFUND'|'DISPUTE'|'PAYOUT'|null, user_email?: string|null, new_plan_id?: string|null, new_plan_name?: string|null, previous_plan_id?: string|null, previous_plan_name?: string|null}
+ * @psalm-type ActivityLogAttributes = array{created_at: int|float, activity_type: 'COMMUNICATION_CHANNEL_ACTIVATED'|'COMMUNICATION_CHANNEL_CUSTOM_EMAIL_REQUESTED'|'DISPUTE_CHALLENGED'|'DISPUTE_CONCEDED'|'DISPUTE_ESCALATED'|'INVITATION_ACCEPTED'|'PAYMENT_CANCELLED'|'PAYMENT_CAPTURED'|'PAYMENT_REVERSED'|'PAYMENT_VOIDED'|'PAYOUT_AUTHORIZED'|'PAYOUT_CREATED'|'PAYOUT_REJECTED'|'PAYOUT_REQUESTED'|'PLAN_SWITCHED'|'REFUND_CREATED'|'USER_INVITED'|'USER_REMOVED', actor_type: 'USER'|'API_KEY'|'SYSTEM', actor_email?: string|null, actor_key_id?: string|null, parent_type?: 'PAYMENT'|null, parent_id?: string|null, object_id?: string|null, object_type?: 'PAYMENT'|'REFUND'|'DISPUTE'|'PAYOUT'|null, user_email?: string|null, new_plan_id?: string|null, new_plan_name?: string|null, previous_plan_id?: string|null, previous_plan_name?: string|null}
  * @phpstan-type ApiRequestLogAttributes = array{created_at: int|float, status: int|float, endpoint: string, ip_address?: string|null, source: 'API'|'DASHBOARD', user_email?: string|null, user_agent?: string|null}
  * @psalm-type ApiRequestLogAttributes = array{created_at: int|float, status: int|float, endpoint: string, ip_address?: string|null, source: 'API'|'DASHBOARD', user_email?: string|null, user_agent?: string|null}
- * @phpstan-type BatchAttributes = array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool}
- * @psalm-type BatchAttributes = array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool}
+ * @phpstan-type BatchAttributes = array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool, authorization_status?: 'REQUESTED'|'APPROVED'|'REJECTED'|null}
+ * @psalm-type BatchAttributes = array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool, authorization_status?: 'REQUESTED'|'APPROVED'|'REJECTED'|null}
  * @phpstan-type CommunicationChannelAttributes = array{communication_channel_id: string, delivery: 'email'|'sms', email?: string|null, sender_name?: string|null, active: true|false, status: 'active'|'pending_setup'|'inactive'}
  * @psalm-type CommunicationChannelAttributes = array{communication_channel_id: string, delivery: 'email'|'sms', email?: string|null, sender_name?: string|null, active: true|false, status: 'active'|'pending_setup'|'inactive'}
  * @phpstan-type DisputeAttributes = array{dispute_id: string, payment_id: string, contact_id?: string|null, message?: string|null, status: 'OPEN'|'CHALLENGED'|'REOPENED'|'ESCALATED'|'WON'|'LOST'|'EXPIRED', challenge_received_at?: int|float|null, escalation_received_at?: int|float|null, won_at?: int|float|null, lost_at?: int|float|null, amount: int|float, currency: string, reason: string, suggested_evidence: list<'cancellation_policy'|'cancellation_request_records'|'common_evidence'|'customer_communication'|'device_id_ip_data'|'marketing_materials'|'payment_logs'|'payment_processing_records'|'receipt'|'refund_issuance'|'refund_policy'|'refund_records'|'return_policy'|'shipping_documentation'|'supplier_certification'|'technical_support_logs'|'transaction_history'|'transaction_logs'>, deadline_at?: int|float|null, created_at: int|float, fees: list<FeeAttributes>, conceded: true|false, challenge_fee_waived: true|false, evidences: list<DisputeEvidenceAttributes>, entries: list<EntryAttributes>}
@@ -59,8 +65,8 @@ use WebFunction\JsonParseError;
  * @psalm-type EmailRecipientAttributes = array{email: string, language: 'en'|'th', notification_topics: list<NotificationTopicAttributes>}
  * @phpstan-type InvoiceAttributes = array{invoice_id: string, number: string, status: 'due'|'settled', amount: int|float, net_amount: int|float, vat_amount: int|float, currency: string, issued_on: string, pdf_download_url?: string|null, receipt_id?: string|null, receipt_number?: string|null, receipt_pdf_download_url?: string|null, receipt_xml_download_url?: string|null, receipt_created_at?: int|float|null, created_at: int|float}
  * @psalm-type InvoiceAttributes = array{invoice_id: string, number: string, status: 'due'|'settled', amount: int|float, net_amount: int|float, vat_amount: int|float, currency: string, issued_on: string, pdf_download_url?: string|null, receipt_id?: string|null, receipt_number?: string|null, receipt_pdf_download_url?: string|null, receipt_xml_download_url?: string|null, receipt_created_at?: int|float|null, created_at: int|float}
- * @phpstan-type KeyAttributes = array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>}
- * @psalm-type KeyAttributes = array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>}
+ * @phpstan-type KeyAttributes = array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contact_invoices'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>, ip_allowlist: list<string>}
+ * @psalm-type KeyAttributes = array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contact_invoices'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>, ip_allowlist: list<string>}
  * @phpstan-type MetadataAttributes = array{key: string, metadata?: mixed|null, bytesize: int|float, version: int|float, updated_at: int|float, created_at: int|float, expires_at?: int|float|null}
  * @psalm-type MetadataAttributes = array{key: string, metadata?: mixed|null, bytesize: int|float, version: int|float, updated_at: int|float, created_at: int|float, expires_at?: int|float|null}
  * @phpstan-type MonthlyBillingArchiveAttributes = array{id: string, url: string}
@@ -73,14 +79,14 @@ use WebFunction\JsonParseError;
  * @psalm-type CommunicationDeliveryAttributes = array{communication_delivery_id: string, communication_channel_id: string, payment_link_id: string, delivery: 'email'|'sms', recipient: string, contact_id?: string|null, status: 'QUEUED'|'PROCESSING'|'ACCEPTED'|'FAILED', created_at: int|float, accepted_at?: int|float|null}
  * @phpstan-type PlannedMaintenanceAttributes = array{id: string, service_name: string, affected_services: list<'api'|'vault'|'relay'|'wallet'|'merchant-dashboard'|'website'|'developer'>, status: 'pending'|'in_progress'|'completed', start_at: int|float, end_at: int|float, expected_impact: 'no_impact'|'intermittent_service'|'temporary_unavailable', expected_impact_description: string, purpose: string, action_required: 'no_action'|'pause_transactions'}
  * @psalm-type PlannedMaintenanceAttributes = array{id: string, service_name: string, affected_services: list<'api'|'vault'|'relay'|'wallet'|'merchant-dashboard'|'website'|'developer'>, status: 'pending'|'in_progress'|'completed', start_at: int|float, end_at: int|float, expected_impact: 'no_impact'|'intermittent_service'|'temporary_unavailable', expected_impact_description: string, purpose: string, action_required: 'no_action'|'pause_transactions'}
- * @phpstan-type PlanSkuAttributes = array{code: string, category: 'DISPUTE'|'INSTALLMENT'|'PLAN'|'PAYOUT'|'REFUND'|'METADATA'|'VIRTUAL_ACCOUNT'|'BANK_ACCOUNT_VALIDATION'|'COMMUNICATION'|'PAYMENT', unit_price?: int|float|null, percentage_fee?: int|float|null, fee_calculation_method: 'SUM'|'HIGHER_OF'|'LOWER_OF', discount_unit_price?: int|float|null, discount_percentage_fee?: int|float|null, discount_minimum_billable_amount?: int|float|null, discount_maximum_billable_amount?: int|float|null, discount_maximum_monthly_uses?: int|float|null, discount_shared_monthly_uses: true|false}
- * @psalm-type PlanSkuAttributes = array{code: string, category: 'DISPUTE'|'INSTALLMENT'|'PLAN'|'PAYOUT'|'REFUND'|'METADATA'|'VIRTUAL_ACCOUNT'|'BANK_ACCOUNT_VALIDATION'|'COMMUNICATION'|'PAYMENT', unit_price?: int|float|null, percentage_fee?: int|float|null, fee_calculation_method: 'SUM'|'HIGHER_OF'|'LOWER_OF', discount_unit_price?: int|float|null, discount_percentage_fee?: int|float|null, discount_minimum_billable_amount?: int|float|null, discount_maximum_billable_amount?: int|float|null, discount_maximum_monthly_uses?: int|float|null, discount_shared_monthly_uses: true|false}
+ * @phpstan-type PlanSkuAttributes = array{code: string, category: 'DISPUTE'|'INSTALLMENT'|'PLAN'|'PAYOUT'|'REFUND'|'CONTACT_INVOICE'|'METADATA'|'VIRTUAL_ACCOUNT'|'BANK_ACCOUNT_VALIDATION'|'COMMUNICATION'|'PAYMENT', unit_price?: int|float|null, percentage_fee?: int|float|null, fee_calculation_method: 'SUM'|'HIGHER_OF'|'LOWER_OF', discount_unit_price?: int|float|null, discount_percentage_fee?: int|float|null, discount_minimum_billable_amount?: int|float|null, discount_maximum_billable_amount?: int|float|null, discount_maximum_monthly_uses?: int|float|null, discount_shared_monthly_uses: true|false}
+ * @psalm-type PlanSkuAttributes = array{code: string, category: 'DISPUTE'|'INSTALLMENT'|'PLAN'|'PAYOUT'|'REFUND'|'CONTACT_INVOICE'|'METADATA'|'VIRTUAL_ACCOUNT'|'BANK_ACCOUNT_VALIDATION'|'COMMUNICATION'|'PAYMENT', unit_price?: int|float|null, percentage_fee?: int|float|null, fee_calculation_method: 'SUM'|'HIGHER_OF'|'LOWER_OF', discount_unit_price?: int|float|null, discount_percentage_fee?: int|float|null, discount_minimum_billable_amount?: int|float|null, discount_maximum_billable_amount?: int|float|null, discount_maximum_monthly_uses?: int|float|null, discount_shared_monthly_uses: true|false}
  * @phpstan-type PlanAttributes = array{id?: string|null, tier_code: 'pay_as_you_go'|'startup'|'professional'|'enterprise', tier_name: string, features: list<string>, revision_time: int|float, selectable: bool, rank: int|float, skus: list<PlanSkuAttributes>}
  * @psalm-type PlanAttributes = array{id?: string|null, tier_code: 'pay_as_you_go'|'startup'|'professional'|'enterprise', tier_name: string, features: list<string>, revision_time: int|float, selectable: bool, rank: int|float, skus: list<PlanSkuAttributes>}
  * @phpstan-type RefundAttributes = array{refund_id: string, external_id?: string|null, payment_id: string, status: string, amount: int|float, currency: string, created_at: int|float, refunded_at?: int|float|null, full: true|false}
  * @psalm-type RefundAttributes = array{refund_id: string, external_id?: string|null, payment_id: string, status: string, amount: int|float, currency: string, created_at: int|float, refunded_at?: int|float|null, full: true|false}
- * @phpstan-type RoleAttributes = array{id: string, name: string, description: string, custom: true|false, permissions: list<'authorize_payout'|'view_team'|'view_settings'|'view_contacts'|'view_transactions'|'view_statements'|'view_payouts'|'view_plan'|'view_disputes'|'manage_team'|'manage_settings'|'manage_contacts'|'manage_transactions'|'manage_payouts'|'manage_plan'|'manage_developer_settings'|'manage_terminals'|'manage_disputes'>}
- * @psalm-type RoleAttributes = array{id: string, name: string, description: string, custom: true|false, permissions: list<'authorize_payout'|'view_team'|'view_settings'|'view_contacts'|'view_transactions'|'view_statements'|'view_payouts'|'view_plan'|'view_disputes'|'manage_team'|'manage_settings'|'manage_contacts'|'manage_transactions'|'manage_payouts'|'manage_plan'|'manage_developer_settings'|'manage_terminals'|'manage_disputes'>}
+ * @phpstan-type RoleAttributes = array{id: string, name: string, description: string, custom: true|false, permissions: list<'authorize_payout'|'view_team'|'view_settings'|'view_contacts'|'view_transactions'|'view_statements'|'view_payouts'|'view_plan'|'view_disputes'|'manage_team'|'manage_settings'|'manage_contacts'|'manage_transactions'|'manage_payouts'|'manage_plan'|'manage_developer_settings'|'manage_terminals'|'manage_disputes'|'manage_contact_invoices'>}
+ * @psalm-type RoleAttributes = array{id: string, name: string, description: string, custom: true|false, permissions: list<'authorize_payout'|'view_team'|'view_settings'|'view_contacts'|'view_transactions'|'view_statements'|'view_payouts'|'view_plan'|'view_disputes'|'manage_team'|'manage_settings'|'manage_contacts'|'manage_transactions'|'manage_payouts'|'manage_plan'|'manage_developer_settings'|'manage_terminals'|'manage_disputes'|'manage_contact_invoices'>}
  * @phpstan-type StatementAttributes = array{date: string, payment_amount: int|float, payment_count: int|float, refund_amount: int|float, refund_count: int|float, dispute_amount?: int|float|null, dispute_count?: int|float|null, payout_amount: int|float, payout_count: int|float, fees: int|float, net_transaction_volume: int|float, invoice_amount: int|float, invoice_status: 'unbilled'|'due'|'settled', invoice_pdf_download_url?: string|null, invoice_id?: string|null, change_in_balance: int|float, csv_download_url?: string|null, pdf_download_url?: string|null}
  * @psalm-type StatementAttributes = array{date: string, payment_amount: int|float, payment_count: int|float, refund_amount: int|float, refund_count: int|float, dispute_amount?: int|float|null, dispute_count?: int|float|null, payout_amount: int|float, payout_count: int|float, fees: int|float, net_transaction_volume: int|float, invoice_amount: int|float, invoice_status: 'unbilled'|'due'|'settled', invoice_pdf_download_url?: string|null, invoice_id?: string|null, change_in_balance: int|float, csv_download_url?: string|null, pdf_download_url?: string|null}
  * @phpstan-type InvitationAttributes = array{invitation_id: string, email: string, role_id: string, inviter_id: string}
@@ -184,6 +190,39 @@ final class Client
     }
 
     /**
+     * ## Add contact invoice
+     *
+     * Creates a new draft contact invoice. The invoice starts in `pending` state.
+     * Adjustments and supported taxes can be configured when the invoice is created.
+     * @param array{contact_id: string, currency: string, number?: string, due_date?: string, adjustments?: array, taxes?: array, auto_send?: bool} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact was not found.
+     * @throws BadRequestError VALIDATION_ERROR - Validation failed for the provided attributes.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function addContactInvoice(array $args): array
+    {
+        return $this->client->call('add-contact-invoice', $args);
+    }
+
+    /**
+     * ## Add contact invoice line
+     *
+     * Adds a new line item to a pending contact invoice.
+     * @param array{invoice_id: string, description: string, quantity: int|float, unit_price: int|float} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws BadRequestError FORBIDDEN - The invoice is locked and cannot be modified.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function addContactInvoiceLine(array $args): array
+    {
+        return $this->client->call('add-contact-invoice-line', $args);
+    }
+
+    /**
      * ## Add a key person
      *
      * Add a key person to your business merchant account. Key people are individuals
@@ -226,12 +265,14 @@ final class Client
      * Create a new payment link that can be shared with customers to collect payments.
      * A payment link is a unique URL that redirects customers to a hosted checkout page.
      *
+     * By default the merchant sets the amount. Pass `amount_type: customer_entered` to let the customer enter it on the checkout page instead.
+     *
      * If no `installation_*` attributes are provided, the merchant's default link installation will be used.
      * If any `installation_*` attributes (like `installation_email_capture`) are provided,
      * a new one-off installation will be created for this payment link,
      * based on the merchant's default link installation attributes and the provided attributes.
-     * @param array{amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant', description: string, external_id?: string, expires_at?: int|float, single_use?: true|false, capture?: true|false, send_confirmation_email?: true|false, installation_name?: string, installation_payment_methods?: string, installation_email_capture?: 'disabled'|'optional'|'required', installation_mobile_capture?: 'disabled'|'optional'|'required', installation_address_capture?: 'disabled'|'optional'|'required'} $args
-     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
+     * @param array{amount?: int|float, amount_type?: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant', description: string, external_id?: string, expires_at?: int|float, single_use?: true|false, capture?: true|false, send_confirmation_email?: true|false, installation_name?: string, installation_payment_methods?: string, installation_email_capture?: 'disabled'|'optional'|'required', installation_mobile_capture?: 'disabled'|'optional'|'required', installation_address_capture?: 'disabled'|'optional'|'required'} $args
+     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount?: int|float|null, amount_type: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
      * @throws JsonParseError Response body wasn't valid JSON.
      */
@@ -454,7 +495,7 @@ final class Client
      * Create a new payment link based on an existing one.
      * The new link will have the same amount, currency, description, and other settings.
      * @param array{payment_link_id: string, external_id?: string} $args
-     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
+     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount?: int|float|null, amount_type: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
      * @throws BadRequestError not_found - The original payment link could not be found.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
      * @throws JsonParseError Response body wasn't valid JSON.
@@ -610,6 +651,21 @@ final class Client
     public function disconnectWebhook(array $args): bool
     {
         return $this->client->call('disconnect-webhook', $args);
+    }
+
+    /**
+     * ## Duplicate contact invoice
+     *
+     * Creates a new pending copy of an existing contact invoice. The number and delivery history are cleared.
+     * @param array{invoice_id: string} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function duplicateContactInvoice(array $args): array
+    {
+        return $this->client->call('duplicate-contact-invoice', $args);
     }
 
     /**
@@ -855,6 +911,23 @@ final class Client
     }
 
     /**
+     * ## Finalize contact invoice
+     *
+     * Finalizes a pending contact invoice, transitioning its status to `due`.
+     * This action snapshots the billing address, generates a secure link, and locks the invoice.
+     * @param array{invoice_id: string} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws BadRequestError VALIDATION_ERROR - Finalization failed (e.g., missing invoice number or amount below minimum).
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function finalizeContactInvoice(array $args): array
+    {
+        return $this->client->call('finalize-contact-invoice', $args);
+    }
+
+    /**
      * ## Find bank account
      *
      * Retrieves details about a specific bank account. The `bank_account_id` can be either the internal
@@ -878,9 +951,9 @@ final class Client
      *
      * Retrieve a batch by ID, including its current status, any prepare or processing error,
      * the preview download URL when prepare has completed, and the result download URL when
-     * processing has completed. `awaiting_authorization` is true when any payout in the batch is still requested.
+     * processing has completed. `awaiting_authorization` is true when any payout in the batch is still requested, and `authorization_status` says whether the batch's payouts are requested, approved or rejected.
      * @param array{batch_id: string} $args
-     * @return array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool}
+     * @return array{batch_id: string, type: 'PAYMENT_LINK'|'PAYOUT', status: 'CREATED'|'PREPARING'|'PREPARED'|'PROCESSING'|'COMPLETED'|'FAILED', output_url?: string|null, preview_url?: string|null, error_message?: string|null, created_at: int|float, awaiting_authorization: bool, authorization_status?: 'REQUESTED'|'APPROVED'|'REJECTED'|null}
      * @throws BadRequestError NOT_FOUND - The batch was not found.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
      * @throws JsonParseError Response body wasn't valid JSON.
@@ -925,6 +998,21 @@ final class Client
     public function findCommunicationDelivery(array $args): array
     {
         return $this->client->call('find-communication-delivery', $args);
+    }
+
+    /**
+     * ## Find contact invoice
+     *
+     * Retrieves a single contact invoice by its UID, including all line items and taxes.
+     * @param array{invoice_id: string} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function findContactInvoice(array $args): array
+    {
+        return $this->client->call('find-contact-invoice', $args);
     }
 
     /**
@@ -995,7 +1083,7 @@ final class Client
      * The key ID required by this endpoint is the same ID that was returned when you created
      * the key using the `generate-key` endpoint.
      * @param array{key_id: string} $args
-     * @return array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>}
+     * @return array{key_id: string, key: string, name: string, revoked: bool, created_at: int|float, permissions: list<'authorize_payout'|'manage_contact_invoices'|'manage_contacts'|'manage_developer_settings'|'manage_disputes'|'manage_payouts'|'manage_plan'|'manage_settings'|'manage_team'|'manage_terminals'|'manage_transactions'|'view_contacts'|'view_disputes'|'view_payouts'|'view_plan'|'view_settings'|'view_statements'|'view_team'|'view_transactions'>, ip_allowlist: list<string>}
      * @throws BadRequestError NOT_FOUND - This error occurs when no API key with the provided ID exists in your merchant
      * account. Double check that you're using the correct key ID.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -1027,7 +1115,7 @@ final class Client
      *
      * Retrieve details about a specific payment link in your merchant account.
      * @param array{payment_link_id: string} $args
-     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount: int|float, currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
+     * @return array{payment_link_id: string, batch_id?: string|null, payment_link_url: string, status: 'active'|'disabled'|'expired'|'paid', amount?: int|float|null, amount_type: 'merchant_entered'|'customer_entered', currency: string, interest_bearer?: 'customer'|'merchant'|null, description: string, external_id?: string|null, expires_at?: int|float|null, single_use: bool, capture: bool, send_confirmation_email: bool, installation: InstallationAttributes, created_at: int|float, deletable: bool}
      * @throws BadRequestError NOT_FOUND - This error occurs when no payment link with the provided ID exists in your
      * merchant account. Double check that you're using the correct payment link ID.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -1043,7 +1131,7 @@ final class Client
      *
      * Retrieves a specific payout by its unique identifier or external ID.
      * @param array{payout_id: string} $args
-     * @return array{payout_id: string, external_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
+     * @return array{payout_id: string, external_id?: string|null, batch_id?: string|null, status: 'SUCCESSFUL'|'SENT'|'PENDING'|'FAILED'|'CANCELLED'|'REQUESTED', amount: int|float, currency: string, created_at: int|float, paid_at?: int|float|null, sent_at?: int|float|null, bank_account_id?: string|null, bank_code?: string|null, bank_account_number?: string|null, bank_account_name?: string|null, bank_country_code?: string|null, payout_method?: string|null, mobile_number?: string|null, national_id?: string|null, fees: list<FeeAttributes>, ref1?: string|null, needs_authorization: true|false, requested_by_user_id?: string|null, requested_by_user_email?: string|null, authorized_by_user_id?: string|null, authorized_by_user_email?: string|null, rejected_by_user_id?: string|null, rejected_by_user_email?: string|null}
      * @throws BadRequestError NOT_FOUND - This error occurs when no payout with the provided ID exists in your
      * merchant account. Double check that you're using the correct payout ID.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -1321,7 +1409,7 @@ final class Client
      *
      * Use the search arguments to narrow results by activity type, actor, object,
      * parent resource, or creation date.
-     * @param array{per_page?: int|float, after?: string, before?: string, activity_type?: 'communication_channel_activated'|'dispute'|'dispute_challenged'|'dispute_conceded'|'dispute_escalated'|'invitation_accepted'|'payment_cancelled'|'payment_captured'|'payment_reversed'|'payment_voided'|'payout'|'payout_authorized'|'payout_created'|'payout_rejected'|'payout_requested'|'plan_switched'|'refund_created'|'user_invited'|'user_removed', actor_email?: string, actor_key_id?: string, object_id?: string, parent_id?: string, created_at?: string, terms?: string} $args
+     * @param array{per_page?: int|float, after?: string, before?: string, activity_type?: 'communication_channel_activated'|'communication_channel_custom_email_requested'|'dispute'|'dispute_challenged'|'dispute_conceded'|'dispute_escalated'|'invitation_accepted'|'payment_cancelled'|'payment_captured'|'payment_reversed'|'payment_voided'|'payout'|'payout_authorized'|'payout_created'|'payout_rejected'|'payout_requested'|'plan_switched'|'refund_created'|'user_invited'|'user_removed', actor_email?: string, actor_key_id?: string, object_id?: string, parent_id?: string, created_at?: string, terms?: string} $args
      * @return ListActivityLogsPage
      * @throws BadRequestError NOT_FOUND - The actor_email or actor_key_id does not belong to this merchant.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -1358,7 +1446,7 @@ final class Client
      *
      * Returns a paginated list of batches for the authenticated merchant, newest first.
      * A caller only receives batch types their permissions allow.
-     * `awaiting_authorization` is true when any payout in the batch is still requested.
+     * `awaiting_authorization` is true when any payout in the batch is still requested, and `authorization_status` says whether the batch's payouts are requested, approved or rejected.
      *
      * Optionally filter by `type` to return only batches of that kind (for example `PAYMENT_LINK`).
      * @param array{type?: 'PAYMENT_LINK'|'PAYOUT', per_page?: int|float, after?: string, before?: string} $args
@@ -1386,6 +1474,39 @@ final class Client
     public function listCommunicationChannels(): array
     {
         return $this->client->call('list-communication-channels');
+    }
+
+    /**
+     * ## List contact invoices
+     *
+     * Lists all contact invoices for the current merchant, ordered by creation date (newest first).
+     * @param array{per_page?: int|float, after?: string, before?: string} $args
+     * @return ListContactInvoicesPage
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function listContactInvoices(array $args = []): ListContactInvoicesPage
+    {
+        $raw = $this->client->call('list-contact-invoices', $args);
+        /** @var Page $raw */
+        return new ListContactInvoicesPage($raw);
+    }
+
+    /**
+     * ## List contact invoices by contact
+     *
+     * Lists all contact invoices for a specific contact, ordered by creation date (newest first).
+     * @param array{contact_id: string, per_page?: int|float, after?: string, before?: string} $args
+     * @return ListContactInvoicesByContactPage
+     * @throws BadRequestError NOT_FOUND - The contact was not found.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function listContactInvoicesByContact(array $args): ListContactInvoicesByContactPage
+    {
+        $raw = $this->client->call('list-contact-invoices-by-contact', $args);
+        /** @var Page $raw */
+        return new ListContactInvoicesByContactPage($raw);
     }
 
     /**
@@ -2114,6 +2235,38 @@ final class Client
     }
 
     /**
+     * ## Remove contact invoice
+     *
+     * Deletes a pending contact invoice. If the invoice is not in `pending` state, it cannot be deleted.
+     * @param array{invoice_id: string} $args
+     * @return bool
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws BadRequestError FORBIDDEN - The contact invoice is not in pending state and cannot be deleted.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function removeContactInvoice(array $args): bool
+    {
+        return $this->client->call('remove-contact-invoice', $args);
+    }
+
+    /**
+     * ## Remove contact invoice line
+     *
+     * Removes a line item from a pending contact invoice.
+     * @param array{invoice_id: string, invoice_line_id: string} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice or line item was not found.
+     * @throws BadRequestError FORBIDDEN - The invoice is locked and cannot be modified.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function removeContactInvoiceLine(array $args): array
+    {
+        return $this->client->call('remove-contact-invoice-line', $args);
+    }
+
+    /**
      * ## Remove from metadata set
      *
      * Removes an item from a metadata set. A metadata set is an array of unique values. This endpoint
@@ -2281,6 +2434,32 @@ final class Client
     }
 
     /**
+     * ## Request a communication channel
+     *
+     * Requests a custom email sender for this merchant. The channel starts with status
+     * `pending_setup` and cannot send until Reservepay confirms the setup. Once confirmed,
+     * it is active alongside the default Reservepay sender, and either can be used to send.
+     *
+     * A merchant has one custom email sender. Once it is requested, the address can only
+     * be changed through support, including while the channel is `pending_setup`.
+     *
+     * Only email senders can be requested. SMS channels are set up through support.
+     *
+     * Only live merchants can request a custom email sender. Test merchants send with
+     * the Reservepay default sender.
+     * @param array{email: string} $args
+     * @return array{communication_channel_id: string, delivery: 'email'|'sms', email?: string|null, sender_name?: string|null, active: true|false, status: 'active'|'pending_setup'|'inactive'}
+     * @throws BadRequestError NOT_ALLOWED - Custom email senders can only be requested by live merchants. This error occurs
+     * when the authenticated merchant is a test merchant.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function requestCommunicationChannel(array $args): array
+    {
+        return $this->client->call('request-communication-channel', $args);
+    }
+
+    /**
      * ## Request a payment
      *
      * Start a card payment directly from your server without requiring customer
@@ -2314,6 +2493,22 @@ final class Client
     public function requestPayment(array $args): string
     {
         return $this->client->call('request-payment', $args);
+    }
+
+    /**
+     * ## Resend contact invoice
+     *
+     * Manually triggers a resend of the contact invoice. This updates the `sent_count` and `last_sent_at` timestamp.
+     * @param array{invoice_id: string} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws BadRequestError FORBIDDEN - Only finalized (due) or paid invoices can be sent.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function resendContactInvoice(array $args): array
+    {
+        return $this->client->call('resend-contact-invoice', $args);
     }
 
     /**
@@ -2434,7 +2629,7 @@ final class Client
      * Retrieves the details of an existing checkout session. You can use this to check the current
      * status of a checkout, see which payment methods were used, and get customer information.
      * @param array{checkout_id: string} $args
-     * @return array{checkout_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant'|null, installation_id: string, customer_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, external_id?: string|null, redirect_url: string, payment_id?: string|null}
+     * @return array{checkout_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant'|null, installation_id: string, customer_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, external_id?: string|null, capture: bool, redirect_url: string, payment_id?: string|null}
      * @throws BadRequestError NOT_FOUND - This error occurs when no checkout with the provided ID exists in your
      * merchant account. Double check that you're using the correct checkout ID.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -2912,7 +3107,7 @@ final class Client
      * @throws BadRequestError INVALID_OPERATION - The contact does not have a primary bank account. Please specify a bank_account_id.
      * @throws BadRequestError INSUFFICIENT_BALANCE - The merchant does not have sufficient balance to complete this payout.
      * The requested amount exceeds the available balance in the merchant's account.
-     * @throws BadRequestError INVALID_MOBILE_NUMBER - The mobile number must be a valid local number (e.g. 0812223333) or E.164 number (e.g. +66812223333).
+     * @throws BadRequestError INVALID_MOBILE_NUMBER - The mobile number is invalid. It must contain digits, and be a valid local number (e.g. 0812223333) or E.164 number (e.g. +66812223333).
      * @throws BadRequestError INVALID_NATIONAL_ID - The national ID must be exactly 13 digits.
      * @throws BadRequestError INVALID_AMOUNT - The payout amount exceeds the merchant or payout method limits.
      * @throws BadRequestError PAYOUTS_BLOCKED - Payouts are currently blocked for this merchant.
@@ -3080,8 +3275,8 @@ final class Client
      *
      * This endpoint is typically used in web integrations where you want to redirect your customer to a
      * hosted payment page.
-     * @param array{installation_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant', return_url: string, external_id?: string, customer_id?: string, customer_email?: string, customer_mobile?: string, customer_name?: string} $args
-     * @return array{checkout_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant'|null, installation_id: string, customer_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, external_id?: string|null, redirect_url: string, payment_id?: string|null}
+     * @param array{installation_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant', capture?: true|false, return_url: string, external_id?: string, customer_id?: string, customer_email?: string, customer_mobile?: string, customer_name?: string} $args
+     * @return array{checkout_id: string, amount: string, currency: string, interest_bearer?: 'customer'|'merchant'|null, installation_id: string, customer_id?: string|null, customer_email?: string|null, customer_mobile?: string|null, customer_name?: string|null, external_id?: string|null, capture: bool, redirect_url: string, payment_id?: string|null}
      * @throws BadRequestError NOT_FOUND - The installation could not be found with the provided ID.
      * @throws BadRequestError NOT_ENABLED - This installation is currently disabled.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
@@ -3380,6 +3575,40 @@ final class Client
     }
 
     /**
+     * ## Update contact invoice
+     *
+     * Updates the header attributes of a pending contact invoice.
+     * If the invoice is already finalized (status is not `pending`), this service will raise an error.
+     * @param array{invoice_id: string, currency?: string, number?: string, due_date?: string, adjustments?: array, taxes?: array, auto_send?: bool} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice was not found.
+     * @throws BadRequestError FORBIDDEN - The contact invoice is not in pending state and cannot be modified.
+     * @throws BadRequestError VALIDATION_ERROR - Validation failed for the provided attributes.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function updateContactInvoice(array $args): array
+    {
+        return $this->client->call('update-contact-invoice', $args);
+    }
+
+    /**
+     * ## Update contact invoice line
+     *
+     * Updates an existing line item in a pending contact invoice.
+     * @param array{invoice_id: string, invoice_line_id: string, description?: string, quantity?: int|float, unit_price?: int|float} $args
+     * @return array{invoice_id: string, contact_id: string, number?: string|null, status: 'pending'|'due'|'paid'|'cancelled', currency: string, due_date?: string|null, subtotal: int|float, amount_before_vat: int|float, amount: int|float, adjustments: list<AdjustmentAttributes>, billing_address?: array<string, mixed>|null, invoice_link_token?: string|null, auto_send: bool, last_sent_at?: int|float|null, sent_count: int|float, created_at: int|float, lines: list<ContactInvoiceLineAttributes>, taxes: list<ContactInvoiceTaxAttributes>}
+     * @throws BadRequestError NOT_FOUND - The contact invoice or line item was not found.
+     * @throws BadRequestError FORBIDDEN - The invoice is locked and cannot be modified.
+     * @throws UnexpectedStatusCodeError Non-200, non-400 response.
+     * @throws JsonParseError Response body wasn't valid JSON.
+     */
+    public function updateContactInvoiceLine(array $args): array
+    {
+        return $this->client->call('update-contact-invoice-line', $args);
+    }
+
+    /**
      * ## Update individual details
      *
      * Updates personal and contact information for an individual merchant account during the onboarding process.
@@ -3422,13 +3651,20 @@ final class Client
     /**
      * ## Update an API key
      *
-     * Update the name of an existing API key for your merchant account. This allows you to change the descriptive
-     * name that helps identify the key's purpose.
+     * Update the name and, optionally, the IP allowlist of an existing API key for your merchant account.
+     * The name is a descriptive label that helps identify the key's purpose.
      *
-     * The key's actual value and functionality remain unchanged - only the display name is modified.
-     * @param array{key_id: string, name: string} $args
+     * The key's actual value and permissions remain unchanged. If you supply `ip_allowlist`, it replaces the
+     * key's current list of allowed IPv4 CIDR ranges, so you can use it to add, edit or remove ranges. Send an
+     * empty array to remove the restriction entirely. If you omit `ip_allowlist`, the current list is left
+     * untouched. Once a key has an allowlist, requests made with it from any other IP address are rejected.
+     *
+     * Changing `ip_allowlist` is a sensitive operation and requires an authenticated user session. Requests authenticated with an API key can still rename a key, but are rejected with
+     * `FORBIDDEN` if they supply `ip_allowlist`.
+     * @param array{key_id: string, name: string, ip_allowlist?: array} $args
      * @return bool
      * @throws BadRequestError NOT_FOUND - This error occurs when no active API key with the provided ID exists in your merchant account.
+     * @throws BadRequestError FORBIDDEN - This error occurs when `ip_allowlist` is supplied on a request authenticated with an API key rather than a user session.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
      * @throws JsonParseError Response body wasn't valid JSON.
      */
@@ -4101,6 +4337,116 @@ final class ListBatchesPage implements \IteratorAggregate, \Countable
 
     /**
      * @return list<BatchAttributes>
+     */
+    public function getItems(): array
+    {
+        return $this->page->getItems();
+    }
+
+    public function hasNext(): bool
+    {
+        return $this->page->hasNext();
+    }
+
+    public function hasPrevious(): bool
+    {
+        return $this->page->hasPrevious();
+    }
+
+    public function nextPage(): ?self
+    {
+        $next = $this->page->nextPage();
+        return $next === null ? null : new self($next);
+    }
+
+    public function previousPage(): ?self
+    {
+        $prev = $this->page->previousPage();
+        return $prev === null ? null : new self($prev);
+    }
+
+    public function count(): int
+    {
+        return $this->page->count();
+    }
+
+    public function getIterator(): \ArrayIterator
+    {
+        return $this->page->getIterator();
+    }
+}
+
+/**
+ * A page of results, wrapping the real \WebFunction\Page instance with
+ * item-level typing on getItems() that the real class's own PHPDoc
+ * (`@return array<int, mixed>`) can't provide by itself.
+ */
+final class ListContactInvoicesPage implements \IteratorAggregate, \Countable
+{
+    private Page $page;
+
+    public function __construct(Page $page)
+    {
+        $this->page = $page;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    public function getItems(): array
+    {
+        return $this->page->getItems();
+    }
+
+    public function hasNext(): bool
+    {
+        return $this->page->hasNext();
+    }
+
+    public function hasPrevious(): bool
+    {
+        return $this->page->hasPrevious();
+    }
+
+    public function nextPage(): ?self
+    {
+        $next = $this->page->nextPage();
+        return $next === null ? null : new self($next);
+    }
+
+    public function previousPage(): ?self
+    {
+        $prev = $this->page->previousPage();
+        return $prev === null ? null : new self($prev);
+    }
+
+    public function count(): int
+    {
+        return $this->page->count();
+    }
+
+    public function getIterator(): \ArrayIterator
+    {
+        return $this->page->getIterator();
+    }
+}
+
+/**
+ * A page of results, wrapping the real \WebFunction\Page instance with
+ * item-level typing on getItems() that the real class's own PHPDoc
+ * (`@return array<int, mixed>`) can't provide by itself.
+ */
+final class ListContactInvoicesByContactPage implements \IteratorAggregate, \Countable
+{
+    private Page $page;
+
+    public function __construct(Page $page)
+    {
+        $this->page = $page;
+    }
+
+    /**
+     * @return list<mixed>
      */
     public function getItems(): array
     {

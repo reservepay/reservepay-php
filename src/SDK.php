@@ -19,8 +19,8 @@ use WebFunction\JsonParseError;
  *
  * @phpstan-type InstallmentPlanAttributes = array{installment_plan_id: string, name: string, months: int|float, interest_rate: string, interest_bearer: 'customer'|'merchant', monthly_amount: int|float, total_amount: int|float, monthly_interest_amount: int|float, total_interest_amount: int|float, currency: string, bank_name: string, bank_display_name: string}
  * @psalm-type InstallmentPlanAttributes = array{installment_plan_id: string, name: string, months: int|float, interest_rate: string, interest_bearer: 'customer'|'merchant', monthly_amount: int|float, total_amount: int|float, monthly_interest_amount: int|float, total_interest_amount: int|float, currency: string, bank_name: string, bank_display_name: string}
- * @phpstan-type BankAttributes = array{name: string, display_name: string}
- * @psalm-type BankAttributes = array{name: string, display_name: string}
+ * @phpstan-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
+ * @psalm-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
  * @phpstan-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
  * @psalm-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
  */
@@ -354,6 +354,7 @@ final class Client
      * 
      * - A missing `merchant_id`, `installation_id`, `amount`, `currency`, or `payment_method`
      * - An unsupported `currency` (must match the funding currency configured for your provider)
+     * - An `amount` below the minimum or above the maximum configured for the selected payment method
      * - An installation that could not be found or does not have the requested payment method enabled
      * - Missing customer email or mobile when required by the installation
      * - Missing address fields when required by the installation and payment method

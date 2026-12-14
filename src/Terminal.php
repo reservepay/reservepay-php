@@ -17,8 +17,8 @@ use WebFunction\JsonParseError;
  * Generated client for the Reservepay Terminal API webfunction package.
  * Source: https://api.reservepay.com/terminals
  *
- * @phpstan-type BankAttributes = array{name: string, display_name: string}
- * @psalm-type BankAttributes = array{name: string, display_name: string}
+ * @phpstan-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
+ * @psalm-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
  * @phpstan-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
  * @psalm-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
  */
