@@ -3298,7 +3298,7 @@ final class Client
      * @param array{external_id?: string, terminal_id: string, amount: int|float, currency: string, payment_method: string, capture?: bool} $args
      * @return bool
      * @throws BadRequestError NOT_FOUND - The terminal could not be found.
-     * @throws BadRequestError INVALID_ARGUMENT - The payment method is not allowed or the amount is invalid.
+     * @throws BadRequestError INVALID_ARGUMENT - The payment method or capture value is not allowed, or the amount is invalid.
      * @throws BadRequestError NO_INSTALLATION - The terminal is not properly configured with an installation.
      * @throws BadRequestError NOT_ENABLED - This installation is currently disabled.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.

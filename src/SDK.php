@@ -21,8 +21,8 @@ use WebFunction\JsonParseError;
  * @psalm-type InstallmentPlanAttributes = array{installment_plan_id: string, name: string, months: int|float, interest_rate: string, interest_bearer: 'customer'|'merchant', monthly_amount: int|float, total_amount: int|float, monthly_interest_amount: int|float, total_interest_amount: int|float, currency: string, bank_name: string, bank_display_name: string}
  * @phpstan-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
  * @psalm-type BankAttributes = array{name: string, display_name: string, min_amount?: int|float|null, max_amount?: int|float|null}
- * @phpstan-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
- * @psalm-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, banks: list<BankAttributes>}
+ * @phpstan-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, min_amount?: int|float|null, max_amount?: int|float|null, banks: list<BankAttributes>}
+ * @psalm-type PaymentMethodAttributes = array{name: string, display_name: string, flow: string, category: string, requires_address: bool, required_fields: list<string>, min_amount?: int|float|null, max_amount?: int|float|null, banks: list<BankAttributes>}
  */
 final class Client
 {
@@ -362,6 +362,7 @@ final class Client
      * @throws BadRequestError TOKEN_ALREADY_USED - This single-use token has already been used to create a payment session. Each single-use token can only be used once. Request a new token from `tokenize-card`.
      * @throws BadRequestError NOT_ENABLED - This installation is currently disabled.
      * @throws BadRequestError INSTALLMENT_NOT_ELIGIBLE - The installment plan you provided is not eligible for this payment, for example because the card, amount, or interest bearer does not match the plan, or the plan is no longer offered.
+     * @throws BadRequestError CARD_SCHEME_NOT_ALLOWED - The card scheme of the provided token is not allowed for this payment method.
      * @throws UnexpectedStatusCodeError Non-200, non-400 response.
      * @throws JsonParseError Response body wasn't valid JSON.
      */
